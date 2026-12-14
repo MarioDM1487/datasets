@@ -16,11 +16,14 @@ comfort** del cavallo. Non serve il telefono: funziona da solo.
 - Nessun cavo verso i sensori: la lettura è **via Bluetooth**.
 
 ## Come si installa il firmware (flash da browser, senza installare nulla)
-1. Scarica il firmware: negli **Artifacts** dell'ultima build "Tepore Display"
-   su GitHub Actions trovi `tepore-display-merged.bin`.
-2. Apri il **flasher web** (pagina `flash.html`, vedi sotto) con **Chrome** sul
-   PC, collega il Core2 via **USB-C**, scegli la porta e premi **Flash**.
+1. Da **PC** con **Chrome** o **Edge**, apri il flasher:
+   **https://mariodm1487.github.io/datasets/holyiot-beacon-reader/flash.html**
+2. Collega il Core2 via **USB-C**, premi **Installa Tepore Display**, scegli la
+   porta (*USB Serial / CP210x*).
 3. Al termine, il dispositivo si riavvia e parte Tepore.
+
+> Il binario è aggiornato automaticamente dalla build in cloud e servito dallo
+> stesso sito (`holyiot-beacon-reader/firmware/tepore-display.bin`).
 
 > In alternativa, da riga di comando:
 > `esptool.py --chip esp32 write_flash 0x0 tepore-display-merged.bin`
