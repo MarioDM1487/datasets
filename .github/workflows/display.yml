@@ -12,6 +12,9 @@ on:
       - 'tepore-display/**'
       - '.github/workflows/display.yml'
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -49,3 +52,20 @@ jobs:
             tepore-display/.pio/build/m5stack-core2/tepore-display-merged.bin
             tepore-display/.pio/build/m5stack-core2/firmware.bin
           if-no-files-found: error
+
+      # Pubblica il binario nel sito (GitHub Pages) così il flasher da browser
+      # (holyiot-beacon-reader/flash.html) lo carica con un clic, stesso origin.
+      - name: Publish firmware to site (Pages)
+        run: |
+          mkdir -p holyiot-beacon-reader/firmware
+          cp tepore-display/.pio/build/m5stack-core2/tepore-display-merged.bin \
+             holyiot-beacon-reader/firmware/tepore-display.bin
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add holyiot-beacon-reader/firmware/tepore-display.bin
+          if git diff --cached --quiet; then
+            echo "Firmware invariato, niente da pubblicare."
+          else
+            git commit -m "CI: aggiorna firmware schermetto per il flasher da browser"
+            git push origin HEAD:${GITHUB_REF_NAME}
+          fi

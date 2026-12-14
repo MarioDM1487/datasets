@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tepore Display — Installazione</title>
+<style>
+  :root{--bg:#17120f;--card:#26201d;--line:#3a332e;--txt:#f2eae0;--mut:#a99d90;
+    --accent:#7c3b46;--gold:#b98a3e;--ideal:#4f9a68;--serif:"Georgia",serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.6 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;
+    padding:24px 16px;max-width:620px;margin:0 auto}
+  h1{font-family:var(--serif);letter-spacing:.12em;font-size:26px;margin:4px 0 2px}
+  h1 .d{color:var(--accent)}
+  .sub{color:var(--mut);margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px;margin-bottom:16px}
+  h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);margin:0 0 10px}
+  ol{margin:0;padding-left:20px} li{margin:6px 0}
+  .flash{margin:18px 0;text-align:center}
+  esp-web-install-button{--esp-tools-button-color:#fff;--esp-tools-button-background-color:var(--accent)}
+  .btn-fallback{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:12px;
+    padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer}
+  .warn{background:color-mix(in srgb,var(--gold) 10%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);
+    border-radius:12px;padding:11px 13px;color:var(--mut);font-size:13px;margin-top:14px}
+  code{background:#0c0a08;padding:1px 6px;border-radius:6px;font-size:13px}
+  .unsupported{display:none;color:#cf5f3e;font-weight:700;margin-top:10px}
+  a{color:var(--gold)}
+</style>
+</head>
+<body>
+  <h1>TEP<span class="d">O</span>RE</h1>
+  <p class="sub">Installazione dello <b>schermetto da stalla</b> (M5Stack Core2)</p>
+
+  <div class="card">
+    <h2>Cosa ti serve</h2>
+    <ol>
+      <li>Un <b>M5Stack Core2</b> e un cavo <b>USB-C</b>.</li>
+      <li><b>Chrome</b> o <b>Edge</b> su <b>computer</b> (il flash da browser non funziona su telefono).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Installa in un clic</h2>
+    <ol>
+      <li>Collega il Core2 al computer con il cavo USB-C.</li>
+      <li>Premi <b>Installa Tepore Display</b> e scegli la porta <i>USB Serial / CP210x</i>.</li>
+      <li>Attendi la fine, il dispositivo si riavvia da solo.</li>
+    </ol>
+    <div class="flash">
+      <esp-web-install-button manifest="manifest.json">
+        <button slot="activate" class="btn-fallback">⬇ Installa Tepore Display</button>
+        <span slot="unsupported" class="unsupported">⚠️ Questo browser non supporta il flash. Usa Chrome o Edge su computer.</span>
+        <span slot="not-allowed" class="unsupported">⚠️ Serve una pagina sicura (HTTPS).</span>
+      </esp-web-install-button>
+    </div>
+    <div class="warn">
+      Non vedi la porta? Su alcuni PC serve il driver <b>CP210x</b> (Silicon Labs). In alternativa, da terminale con esptool:
+      <br><code>esptool.py --chip esp32 write_flash 0x0 tepore-display.bin</code>
+      (il file è <a href="firmware/tepore-display.bin">firmware/tepore-display.bin</a>).
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Dopo l'installazione</h2>
+    <ol>
+      <li>Accendi i sensori: compaiono nella <b>lista</b> sullo schermo.</li>
+      <li>Tocca <b>IN</b> sul sensore sotto la coperta e <b>EX</b> su quello esterno.</li>
+      <li>Premi <b>Comfort</b> per lo stato del cavallo (Freddo → Ideale → Sudore).</li>
+    </ol>
+  </div>
+
+  <script type="module" src="https://unpkg.com/esp-web-tools@10.0.0/dist/web/install-button.js?module"></script>
+</body>
+</html>
