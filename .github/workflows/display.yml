@@ -1,0 +1,51 @@
+name: Tepore Display (M5Stack firmware)
+
+# Compila il firmware dello schermetto (M5Stack Core2) in cloud e produce un
+# binario unico flashabile da browser con ESP Web Tools. Scaricalo dagli
+# "Artifacts" del run finito.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ claude/holyiot-beacon-reader-nhsnry ]
+    paths:
+      - 'tepore-display/**'
+      - '.github/workflows/display.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PlatformIO + esptool
+        run: pip install --upgrade platformio esptool
+
+      - name: Build firmware
+        run: pio run -d tepore-display
+
+      - name: Merge into single flashable image (offset 0x0)
+        working-directory: tepore-display/.pio/build/m5stack-core2
+        run: |
+          BOOT_APP0=$(find ~/.platformio/packages -name boot_app0.bin | head -n1)
+          echo "boot_app0: $BOOT_APP0"
+          esptool.py --chip esp32 merge_bin -o tepore-display-merged.bin \
+            --flash_mode dio --flash_freq 40m --flash_size 4MB \
+            0x1000 bootloader.bin \
+            0x8000 partitions.bin \
+            0xe000 "$BOOT_APP0" \
+            0x10000 firmware.bin
+          ls -la
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: tepore-display-firmware
+          path: |
+            tepore-display/.pio/build/m5stack-core2/tepore-display-merged.bin
+            tepore-display/.pio/build/m5stack-core2/firmware.bin
+          if-no-files-found: error
